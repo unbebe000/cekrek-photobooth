@@ -501,7 +501,7 @@ function bkImg(){if(ownBg)return ownBg;if(!BK[S.bk]?.d)return null;return bkCach
 const bkOn=()=>!!SITE&&(!!ownBg||S.bk!=='asli');
 let seg=null,segWait=null,segFail=false,segQ=Promise.resolve(),segOut=null;
 const SEG=SITE?.latarUrl||'https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1.1675465747/';
-function siapSeg(){return segWait??=(async()=>{say('Menyiapkan ganti latar. Pertama kali perlu mengunduh sekitar 6 MB…');
+function siapSeg(){return segWait??=(async()=>{const g=document.createElement('canvas');if(!(g.getContext('webgl2')||g.getContext('webgl')))throw 0;say('Menyiapkan ganti latar. Pertama kali perlu mengunduh sekitar 6 MB…');
   await new Promise((ok,no)=>{const s=document.createElement('script');s.src=SEG+'selfie_segmentation.js';s.crossOrigin='anonymous';s.onload=ok;s.onerror=no;document.head.append(s)});
   const m=new SelfieSegmentation({locateFile:f=>SEG+f});m.setOptions({modelSelection:0,selfieMode:false});m.onResults(r=>segOut=r.segmentationMask);
   const k=document.createElement('canvas');k.width=64;k.height=48;k.getContext('2d').fillRect(0,0,64,48);
